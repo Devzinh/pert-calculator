@@ -1,55 +1,62 @@
 # PERT Calculator
 
-Ferramenta para estimativas de prazo com PERT (Program Evaluation Review Technique), pensada para apoiar **engenharia** e **gerenciamento de projetos**.
+Calculadora de terminal em Python para estimar prazo de atividades pelo método PERT, com três cenários por atividade: otimista, mais provável e pessimista.
 
-## O que o método PERT calcula?
+Projeto de estudo. Sem dependências externas, só biblioteca padrão do Python.
+
+## O que calcula
 
 Para cada atividade:
-- **Otimista (O)**: cenário mais favorável
-- **Mais provável (M)**: cenário esperado
-- **Pessimista (P)**: cenário mais desfavorável
 
-Fórmulas:
-- `PERT = (O + 4M + P) / 6`
-- `Desvio padrão (σ) = (P - O) / 6`
-- `Variância = σ²`
+- estimativa PERT: `(O + 4M + P) / 6`
+- desvio padrão: `(P - O) / 6`
+- variância, índice de incerteza e classificação de risco (Baixo, Moderado ou Alto)
 
-## Melhorias implementadas
-
-- Interface de terminal **minimalista e didática**, com fluxo guiado por etapas.
-- Escolha da unidade de tempo do projeto (dias, horas, semanas ou personalizada).
-- Cadastro de **múltiplas atividades** em uma única execução.
-- Feedback imediato por atividade com estimativa PERT e classificação de risco.
-- Relatório tabular por atividade com:
-  - estimativa PERT,
-  - desvio padrão,
-  - variância,
-  - índice de incerteza,
-  - classificação de risco (Baixo/Moderado/Alto).
-- Resumo consolidado do projeto com:
-  - prazo total esperado,
-  - desvio padrão total,
-  - faixas de confiança de **68%, 90% e 95%**.
-- Mensagens orientadas à tomada de decisão para engenheiros e gestores.
-- Validações robustas de entrada e regra `O ≤ M ≤ P`.
+No fim, soma as atividades e mostra o prazo total esperado, o desvio padrão total e as faixas de confiança de 68%, 90% e 95%.
 
 ## Como usar
 
+Requisito: Python 3 instalado.
+
 ```bash
+git clone https://github.com/Devzinh/pert-calculator.git
+cd pert-calculator
 python main.py
 ```
 
-### Fluxo
+Fluxo:
 
-1. Escolha a unidade de tempo do projeto.
-2. Informe o nome da atividade.
-3. Preencha O, M e P.
-4. Repita para quantas atividades quiser.
-5. Pressione ENTER no nome da atividade para encerrar e gerar o relatório.
+1. Escolha a unidade de tempo: dias, horas, semanas ou personalizada.
+2. Informe o nome da atividade e os valores O, M e P. A regra é `O <= M <= P`, todos maiores que zero.
+3. Repita para as outras atividades.
+4. Pressione ENTER no nome da atividade para encerrar e ver o relatório.
 
-## Exemplo de aplicação prática
+## Exemplo
 
-Em cronogramas de engenharia (projeto básico, detalhamento, suprimentos, construção e comissionamento), a ferramenta ajuda a:
-- identificar tarefas com maior incerteza;
-- construir reservas de contingência com base em risco;
-- definir compromissos de prazo com nível de confiança adequado.
+Entrada: unidade em dias, atividade Levantamento com O=2, M=3, P=5 e atividade Instalação com O=4, M=6, P=10.
+
+Trecho do relatório:
+
+```text
+Atividade                   PERT     Desvio  Variância  Incerteza      Risco
+Levantamento             3.17 di    0.50 di       0.25      15.8%   Moderado
+Instalação               6.33 di    1.00 di       1.00      15.8%   Moderado
+
+Atividades analisadas: 2
+Estimativa total PERT: 9.50 dias
+Desvio padrão total: ±1.12 dias
+
+Faixas de prazo por nível de confiança:
+•  68%: 8.39 a 10.61 dias
+•  90%: 7.66 a 11.34 dias
+•  95%: 7.31 a 11.69 dias
+```
+
+## Limitações
+
+- As atividades são somadas em sequência. O programa não monta rede de dependências nem caminho crítico.
+- Não salva as atividades entre execuções.
+
+## Licença
+
+MIT.
